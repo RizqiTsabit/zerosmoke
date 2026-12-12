@@ -12,10 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1D3F;--ink:#13243f;--mute:#56677e;--blue:#1F6FD1;--blue-t:#E6F0FC;--green:#14A37F;--green-t:#E3F6EF;--gold:#B7791F;--gold-t:#FBF1DE;--coral:#D9472F;--line:#DCE6F2;--bg:#F5F9FE;
+:root{--navy:#0B1D3F;--ink:#13243f;--mute:#56677e;--blue:#0A84E0;--blue-t:#E3F3FE;--green:#239E43;--green-t:#E6F9E0;--gold:#C97A06;--gold-t:#FFF3DD;--coral:#E04A22;--line:#D3E6F3;--bg:#F1F9FD;
 --sky:linear-gradient(180deg,#4FBDF7 0%,#86E3E6 55%,#ABF5A6 100%)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+[id]{scroll-margin-top:88px}
 body{margin:0;font:16px/1.6 "Plus Jakarta Sans",system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -43,8 +44,11 @@ nav .btn{padding:10px 16px;font-size:14px}
 .pill{display:inline-block;background:var(--green-t);color:var(--green);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .small{font-size:13px;color:var(--mute);margin-top:16px}
-.phone{justify-self:center;width:360px;height:720px;border-radius:52px;background:#0b1220;padding:12px;box-shadow:0 40px 80px rgba(11,29,63,.35);position:relative}
+.phone-col{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone{width:400px;height:780px;border-radius:52px;background:#0b1220;padding:12px;box-shadow:0 40px 80px rgba(11,29,63,.35);position:relative}
 .phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#fff}
+.full{font-weight:700;font-size:14px;color:var(--navy);text-decoration:none;background:rgba(255,255,255,.85);padding:9px 16px;border-radius:999px;border:1px solid rgba(11,29,63,.12)}
+.full:hover{background:#fff}
 .phone .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap}
 /* sections */
 section{padding:72px 0}
@@ -84,7 +88,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 @media(max-width:900px){
  nav .links{display:none}
  .hero .wrap{grid-template-columns:1fr}
- .phone{display:none}
+ .phone-col{display:none}
  .stats,.steps,.feats,.tech-grid,.plans{grid-template-columns:1fr}
  .download .panel{grid-template-columns:1fr;text-align:center;justify-items:center}
  .panel{padding:26px}
@@ -111,7 +115,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     </div>
     <div class="small">No sign-up needed for the demo. Everything you enter stays in your own browser.</div>
   </div>
-  <div class="phone"><span class="tag">Live demo · try it here</span><iframe src="demo/" title="ZeroSmoke live demo" loading="lazy"></iframe></div>
+  <div class="phone-col">
+    <div class="phone"><span class="tag">Live demo · try it here</span><iframe src="demo/" title="ZeroSmoke live demo" loading="lazy"></iframe></div>
+    <a class="full" href="demo/" target="_blank" rel="noopener">Open the demo full screen ↗</a>
+  </div>
 </div></header>
 
 <section><div class="wrap">
