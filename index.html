@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroSmoke: your quit-smoking coach</title>
+<meta name="description" content="ZeroSmoke is a free quit-smoking app with a virtual coach that adapts your plan every day. Try it in your browser or download it for Android.">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="ZeroSmoke: your quit-smoking coach">
+<meta property="og:description" content="Your last puff, your first breath of fresh air.">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1D3F;--ink:#13243f;--mute:#56677e;--blue:#1F6FD1;--blue-t:#E6F0FC;--green:#14A37F;--green-t:#E3F6EF;--gold:#B7791F;--gold-t:#FBF1DE;--coral:#D9472F;--line:#DCE6F2;--bg:#F5F9FE;
+--sky:linear-gradient(180deg,#4FBDF7 0%,#86E3E6 55%,#ABF5A6 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Plus Jakarta Sans",system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,29,63,.15)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.light{background:#fff;color:var(--navy);border-color:rgba(11,29,63,.12)}
+.btn svg{width:20px;height:20px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(245,249,254,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--navy)}
+.brand img{width:38px;height:38px;border-radius:10px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)} nav .links a:hover{color:var(--navy)}
+nav .btn{padding:10px 16px;font-size:14px}
+/* hero */
+.hero{background:var(--sky);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.panel{background:rgba(255,255,255,.92);border-radius:28px;padding:36px;box-shadow:0 24px 60px rgba(11,29,63,.16)}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 14px;color:var(--navy)}
+.hero p.lead{font-size:19px;color:var(--mute);margin:0 0 26px}
+.hero .logo-row{display:flex;align-items:center;gap:14px}
+.hero .logo-row img{width:64px;height:64px;border-radius:16px}
+.pill{display:inline-block;background:var(--green-t);color:var(--green);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:13px;color:var(--mute);margin-top:16px}
+.phone{justify-self:center;width:360px;height:720px;border-radius:52px;background:#0b1220;padding:12px;box-shadow:0 40px 80px rgba(11,29,63,.35);position:relative}
+.phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#fff}
+.phone .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+/* sections */
+section{padding:72px 0}
+h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px;color:var(--navy)}
+.sub{color:var(--mute);font-size:18px;margin:0 0 36px;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.stat b{display:block;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--blue)}
+.stat.warn b{color:var(--coral)}
+.stat span{display:block;margin-top:8px;font-weight:600}
+.stat small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.step .n{width:44px;height:44px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.step h3,.feat h3{margin:16px 0 6px;font-size:20px;color:var(--navy)}
+.step p,.feat p{margin:0;color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.feat .ic svg{width:24px;height:24px}
+.tech{background:var(--navy);color:#dfe8f5}
+.tech h2{color:#fff}.tech .sub{color:#a9bad2}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.code{background:#132a52;border-radius:20px;padding:24px;font:500 15px/1.7 ui-monospace,Consolas,monospace;color:#e5eefb;overflow-x:auto}
+.code .k{color:#7fe0c0}.code .m{color:#9fb6d6}
+.tech ul{margin:0;padding-left:20px}.tech li{margin:6px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.plan.best{border:3px solid var(--green)}
+.plan .price{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.plan ul{padding-left:20px;margin:14px 0 0}.plan li{margin:6px 0}
+.download{background:var(--sky)}
+.download .panel{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.download img{width:110px;height:110px;border-radius:26px}
+footer{padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:900px){
+ nav .links{display:none}
+ .hero .wrap{grid-template-columns:1fr}
+ .phone{display:none}
+ .stats,.steps,.feats,.tech-grid,.plans{grid-template-columns:1fr}
+ .download .panel{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .panel{padding:26px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="logo.png" alt="">ZeroSmoke</a>
+  <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#tech">Technology</a><a href="#pricing">Pricing</a></div>
+  <a class="btn primary" href="#download">Download</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="panel">
+    <div class="logo-row"><img src="logo.png" alt="ZeroSmoke logo"><span class="pill">Free · EN · ID · MS</span></div>
+    <h1>Quit smoking with a coach that adapts to you, every day.</h1>
+    <p class="lead">Your last puff, your first breath of fresh air. ZeroSmoke builds a personal quit plan, checks in on how you feel, and eases or tightens your target, so a hard day never breaks the plan.</p>
+    <div class="cta">
+      <a class="btn primary" href="demo/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Try it in your browser</a>
+      <a class="btn light" href="https://github.com/RizqiTsabit/zerosmoke/releases/latest/download/ZeroSmoke.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Android</a>
+    </div>
+    <div class="small">No sign-up needed for the demo. Everything you enter stays in your own browser.</div>
+  </div>
+  <div class="phone"><span class="tag">Live demo · try it here</span><iframe src="demo/" title="ZeroSmoke live demo" loading="lazy"></iframe></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Most smokers want to quit. Few manage it alone.</h2>
+  <p class="sub">Help is often far away, and fixed quit plans don't bend on the hard days.</p>
+  <div class="stats">
+    <div class="stat"><b>70.2M</b><span>adults in Indonesia use tobacco</span><small>GATS Indonesia 2021</small></div>
+    <div class="stat"><b>4.8M</b><span>adults in Malaysia smoke</span><small>GATS Malaysia 2023</small></div>
+    <div class="stat warn"><b>4%</b><span>of quit attempts without support succeed</span><small>WHO / IARC</small></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Three steps, based on clinical quit-smoking guidance from Malaysia's NDMaPS and the WHO.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>A 2-minute chat</h3><p>Six questions from the Fagerström test measure how dependent you are on nicotine.</p></div>
+    <div class="step"><div class="n">2</div><h3>A plan made for you</h3><p>21 expert rules pick your method, weekly targets, check-in times and, if you want it, a nicotine-patch dose.</p></div>
+    <div class="step"><div class="n">3</div><h3>It adapts daily</h3><p>Tell the coach how you feel. Strong withdrawal eases today's target; good days move you forward faster.</p></div>
+  </div>
+</div></section>
+
+<section id="features" style="padding-top:0"><div class="wrap">
+  <h2>Everything you need to quit, free</h2>
+  <p class="sub">The features that help you stop smoking are never behind a paywall.</p>
+  <div class="feats">
+    <div class="feat"><div class="ic" style="background:var(--blue-t);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Daily target ring</h3><p>Log each cigarette in one tap and see where you stand against today's target.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--green-t);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></div><h3>Smart check-ins</h3><p>Rate your withdrawal symptoms; a Certainty Factor score decides whether your target changes.</p></div>
+    <div class="feat"><div class="ic" style="background:#FDEAE6;color:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Craving SOS</h3><p>A guided breathing circle and the 5D strategy to ride out a craving in minutes.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--blue-t);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>A coach to talk to</h3><p>Ask about withdrawal, nicotine replacement or relapse, any time of day.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--gold-t);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div><h3>Relapse-aware</h3><p>If your smoking climbs three days in a row, the plan adjusts instead of starting over.</p></div>
+    <div class="feat"><div class="ic" style="background:var(--green-t);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></div><h3>Free help, always</h3><p>Direct links to free quit services: UBM at Indonesian Puskesmas and KBM clinics in Malaysia.</p></div>
+  </div>
+</div></section>
+
+<section id="tech" class="tech"><div class="wrap">
+  <h2>Under the hood</h2>
+  <p class="sub">An expert system you can inspect: every decision shows the rules that produced it.</p>
+  <div class="tech-grid">
+    <div class="code">
+      <span class="m">// Forward Chaining, breadth-first</span><br>
+      facts: <span class="k">ftnd_score</span>=8, <span class="k">baseline</span>=20/day<br>
+      level 1 → <span class="k">R3</span>  dependence HIGH<br>
+      level 2 → <span class="k">R7</span>  −1 cigarette/week · <span class="k">R12</span> 3 check-ins/day<br>
+      level 3 → <span class="k">R8</span>  patch 25 mg/16 h<br><br>
+      <span class="m">// Certainty Factor for withdrawal</span><br>
+      CF = CF₁ + CF₂ × (1 − CF₁)<br>
+      0.9, 0.6, 0.3 → <span class="k">0.972</span> → conflict {R15, R16} → <span class="k">R16</span>
+    </div>
+    <div>
+      <ul>
+        <li><b>21 IF-THEN rules</b> in five groups: dependence, method and NRT, check-in frequency, daily adjustment, relapse response.</li>
+        <li><b>Forward Chaining with BFS</b> and conflict resolution by specificity.</li>
+        <li><b>Certainty Factor</b> combines symptom severity (none 0, mild 0.3, moderate 0.6, severe 0.9).</li>
+        <li><b>Clinical basis:</b> the Fagerström Test (FTND), Malaysia's NDMaPS 2026 and WHO 2024 guidance.</li>
+        <li><b>Built with</b> Flutter (Android, Windows, web), Laravel and MySQL.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Free to quit. Premium for extras.</h2>
+  <p class="sub">Premium is planned; everything that helps you quit stays free.</p>
+  <div class="plans">
+    <div class="plan best"><div class="pill">Free</div><div class="price" style="margin-top:12px">RM 0 · Rp 0</div>
+      <ul><li>Personal quit plan (FTND)</li><li>Daily check-ins and adaptive targets</li><li>Craving SOS and chat coach</li><li>Links to free UBM / KBM clinics</li></ul></div>
+    <div class="plan"><div class="pill" style="background:var(--gold-t);color:var(--gold)">Premium · coming soon</div><div class="price" style="margin-top:12px">RM 4.90 / month</div>
+      <div style="color:var(--mute)">Rp 24,900 · or RM 39 / Rp 199,000 a year</div>
+      <ul><li>Detailed trigger insights</li><li>Money-saved tracker and goals</li><li>Consultations with partner clinics</li></ul></div>
+  </div>
+</div></section>
+
+<section id="download" class="download"><div class="wrap">
+  <div class="panel">
+    <img src="logo.png" alt="">
+    <div>
+      <h2 style="margin-bottom:6px">Get ZeroSmoke</h2>
+      <p style="margin:0;color:var(--mute)">Android 7.0 or newer. After downloading, open the file and allow installing from your browser if Android asks.</p>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/RizqiTsabit/zerosmoke/releases/latest/download/ZeroSmoke.apk">Download APK</a>
+      <a class="btn light" href="demo/" target="_blank" rel="noopener">Open web demo</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--navy)">ZeroSmoke</b> · Rizqi Tsabit Tafdhiilaa · Bachelor of Computer Science (Hons.), Management and Science University · Supports SDG 3: Good Health and Well-being</div>
+  <div>ZeroSmoke gives general support and does not replace advice from a health professional.</div>
+</div></footer>
+</body>
+</html>
