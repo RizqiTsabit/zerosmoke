@@ -84,6 +84,19 @@ h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;line-height:1.15;margin:
 .download .panel{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
 .download img{width:110px;height:110px;border-radius:26px}
 footer{padding:36px 0;color:var(--mute);font-size:14px}
+/* boxed sections */
+section.boxed{padding:26px 0}
+section.boxed.first{padding-top:64px}
+section.boxed .wrap{background:#fff;border:1px solid var(--line);border-radius:32px;padding:48px 44px;box-shadow:0 16px 44px rgba(11,29,63,.07)}
+section.boxed .stat,section.boxed .step,section.boxed .feat,section.boxed .plan{background:var(--bg)}
+section.boxed .plan.best{background:#fff}
+#pricing+section{margin-top:40px}
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:1208px){section.boxed .wrap{margin:0 16px}}
+@media(max-width:600px){section.boxed .wrap{padding:30px 20px;border-radius:24px}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 @media(max-width:900px){
  nav .links{display:none}
@@ -94,6 +107,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
  .panel{padding:26px}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <nav><div class="wrap">
@@ -108,12 +122,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <h1>Quit smoking with a coach that adapts to you, every day.</h1>
     <p class="lead">Your last puff, your first breath of fresh air. ZeroSmoke builds a personal quit plan, checks in on how you feel, and eases or tightens your target, so a hard day never breaks the plan.</p>
     <div class="cta">
-      <a class="btn primary" href="demo/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Try it in your browser</a>
-      <a class="btn light" href="https://github.com/RizqiTsabit/zerosmoke/releases/latest/download/ZeroSmoke.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Android</a>
+      <a class="btn primary" href="demo/?as=user" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Try as a user</a>
+      <a class="btn light" href="demo/?as=pro" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6v4h4v6h-4v6H9v-6H5V8h4z"/></svg>Try as a professional</a>
     </div>
-    <div class="small">No sign-up needed for the demo. Everything you enter stays in your own browser.</div>
+    <div class="small">No sign-up needed. Open both demos in two tabs of the same browser: messages and bookings from the user appear on the professional side. Everything stays in your own browser.</div>
+    <div class="cta" style="margin-top:14px"><a class="btn light" href="https://github.com/RizqiTsabit/zerosmoke/releases/latest/download/ZeroSmoke.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Android</a></div>
   </div>
   <div class="phone-col">
     <div class="phone"><span class="tag">Live demo · try it here</span><iframe src="demo/" title="ZeroSmoke live demo" loading="lazy"></iframe></div>
@@ -121,7 +137,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </div></header>
 
-<section><div class="wrap">
+<section class="boxed first"><div class="wrap">
   <h2>Most smokers want to quit. Few manage it alone.</h2>
   <p class="sub">Help is often far away, and fixed quit plans don't bend on the hard days.</p>
   <div class="stats">
@@ -131,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="how" style="padding-top:0"><div class="wrap">
+<section id="how" class="boxed"><div class="wrap">
   <h2>How it works</h2>
   <p class="sub">Three steps, based on clinical quit-smoking guidance from Malaysia's NDMaPS and the WHO.</p>
   <div class="steps">
@@ -141,7 +157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="features" style="padding-top:0"><div class="wrap">
+<section id="features" class="boxed"><div class="wrap">
   <h2>Everything you need to quit, free</h2>
   <p class="sub">The features that help you stop smoking are never behind a paywall.</p>
   <div class="feats">
@@ -154,7 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="tech" class="tech"><div class="wrap">
+<section id="tech" class="tech" style="margin-top:40px"><div class="wrap">
   <h2>Under the hood</h2>
   <p class="sub">An expert system you can inspect: every decision shows the rules that produced it.</p>
   <div class="tech-grid">
@@ -180,15 +196,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
+<section id="pricing" class="boxed" style="padding-bottom:64px"><div class="wrap">
   <h2>Free to quit. Premium for extras.</h2>
-  <p class="sub">Premium is planned; everything that helps you quit stays free.</p>
+  <p class="sub">Everything that helps you quit stays free. Premium adds extras; try it in the demo (payments are simulated, nothing is charged).</p>
   <div class="plans">
     <div class="plan best"><div class="pill">Free</div><div class="price" style="margin-top:12px">RM 0 · Rp 0</div>
       <ul><li>Personal quit plan (FTND)</li><li>Daily check-ins and adaptive targets</li><li>Craving SOS and chat coach</li><li>Links to free UBM / KBM clinics</li></ul></div>
-    <div class="plan"><div class="pill" style="background:var(--gold-t);color:var(--gold)">Premium · coming soon</div><div class="price" style="margin-top:12px">RM 4.90 / month</div>
+    <div class="plan"><div class="pill" style="background:var(--gold-t);color:var(--gold)">Premium · try it in the demo</div><div class="price" style="margin-top:12px">RM 4.90 / month</div>
       <div style="color:var(--mute)">Rp 24,900 · or RM 39 / Rp 199,000 a year</div>
-      <ul><li>Detailed trigger insights</li><li>Money-saved tracker and goals</li><li>Consultations with partner clinics</li></ul></div>
+      <ul><li>Money-saved tracker and goals</li><li>Insights: best and hardest days, symptom trend</li><li>Talk to a professional: in-app chat and bookings (partner clinicians joining soon)</li></ul></div>
   </div>
 </div></section>
 
@@ -201,7 +217,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     </div>
     <div class="cta">
       <a class="btn primary" href="https://github.com/RizqiTsabit/zerosmoke/releases/latest/download/ZeroSmoke.apk">Download APK</a>
-      <a class="btn light" href="demo/" target="_blank" rel="noopener">Open web demo</a>
+      <a class="btn light" href="demo/?as=user" target="_blank" rel="noopener">User demo</a>
+      <a class="btn light" href="demo/?as=pro" target="_blank" rel="noopener">Professional demo</a>
     </div>
   </div>
 </div></section>
@@ -210,5 +227,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div><b style="color:var(--navy)">ZeroSmoke</b> · Rizqi Tsabit Tafdhiilaa · Bachelor of Computer Science (Hons.), Management and Science University · Supports SDG 3: Good Health and Well-being</div>
   <div>ZeroSmoke gives general support and does not replace advice from a health professional.</div>
 </div></footer>
+<script>
+// Fade sections and cards in as they scroll into view.
+(function () {
+  var els = document.querySelectorAll('section h2, section .sub, .stat, .step, .feat, .plan, .code, .tech ul, .download .panel, section.boxed .wrap');
+  els.forEach(function (el) {
+    el.classList.add('reveal');
+    var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
+    if (/\b(stat|step|feat|plan)\b/.test(el.className)) el.style.transitionDelay = (sib % 3) * 110 + 'ms';
+  });
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
